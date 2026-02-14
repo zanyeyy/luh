@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>valorant</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:black;
+  overflow:hidden;
+  font-family: "Comic Sans MS", cursive;
+  transition:background 2s ease;
+}
+
+body.otherMode{
+  background:#ffd6e0;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+}
+
+@keyframes fadeRose{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.rose{
+  width:180px;
+  cursor:pointer;
+  opacity:0;
+  animation:
+    fadeRose 2s ease forwards,
+    float 3s ease-in-out infinite 2s;
+}
+
+.text{
+  position:absolute;
+  bottom:120px;
+  color:white;
+  font-size:24px;
+  opacity:0;
+  animation:fadeIn 3s forwards;
+  animation-delay:3s;
+}
+
+@keyframes fadeIn{
+  to{opacity:1;}
+}
+
+.popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 0 30px rgba(0,0,0,0.3);
+  text-align:center;
+  transition:0.5s;
+}
+
+.popup.show{
+  transform:translate(-50%,-50%) scale(1);
+}
+
+.popup h2{
+  color:#ff4d6d;
+}
+
+.close{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="text">Click the rose</div>
+
+<img src="flower.png" class="rose" id="rose">
+
+<div class="popup" id="popup">
+  <h2>Hapi Valentines Dei Nabbers🦋</h2>
+  <p>
+    hahaha natapos den yung web shits<br>
+	napa "aww" talaga ako sa sinabi mo na<br>
+	wala kapang natatanggap kaya eto ginawan<br>
+	kita hehehe mejo cringe tho HAHAHAH<br>
+	anyways hapi balentyns mj enjoy da music<br>
+	panget ng font panira<br>
+  </p>
+  <button class="close" onclick="closePopup()">Close</button>
+</div>
+
+<!-- SOFT MUSIC -->
+<audio id="music" autoplay loop>
+  <source src="rapanzol.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const rose = document.getElementById("rose");
+const popup = document.getElementById("popup");
+const music = document.getElementById("music");
+
+/* try to play music when page loads */
+window.addEventListener("load", () => {
+  music.play().catch(() => {
+    console.log("Autoplay blocked — will play after click.");
+  });
+});
+
+rose.onclick = () => {
+  document.body.classList.add("otherMode"); // change background
+  music.play(); // start music
+  setTimeout(()=> popup.classList.add("show"), 800); // show popup
+};
+
+function closePopup(){
+  popup.classList.remove("show");
+}
+</script>
+
+</body>
+</html>
